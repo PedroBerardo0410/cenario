@@ -3,7 +3,7 @@
 $host   = 'mysql-db';
 $dbname = 'usuarios_db';
 $user   = 'root';
-$pass   = 'senha_da_nasa';
+$pass   = getenv('DB_PASSWORD') ?: '';
 
 try {
     $pdo = new PDO(
@@ -25,7 +25,7 @@ $host   = 'postgres-db';
 $port   = '5432';
 $dbname = 'certificados_db';
 $user   = 'postgres';
-$pass   = 'senha_da_nasa';
+$pass   = getenv('DB_PASSWORD') ?: '';
 
 try {
     $pdo = new PDO(
