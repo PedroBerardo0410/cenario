@@ -3,6 +3,8 @@ services:
     build: .
     container_name: php-web
     restart: always
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
     ports:
       - "80:80"
     volumes:
@@ -18,7 +20,7 @@ services:
     container_name: mysql-db
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: senha_da_nasa
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: usuarios_db
     volumes:
       - mysql_data:/var/lib/mysql
@@ -32,7 +34,7 @@ services:
     environment:
       POSTGRES_DB: certificados_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: senha_da_nasa
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
